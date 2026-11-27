@@ -1,0 +1,76 @@
+{
+  "rabbit_version": "3.13.7",
+  "rabbitmq_version": "3.13.7",
+  "vhosts": [
+    { "name": "/", "description": "Default virtual host", "default_queue_type": "quorum" },
+    { "name": "/payments", "description": "Payments isolated vhost", "default_queue_type": "quorum" }
+  ],
+  "users": [
+    {
+      "name": "guest",
+      "password_hash": "abc123hash==",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["administrator"]
+    },
+    {
+      "name": "payments_svc",
+      "password_hash": "xyz789hash==",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["monitoring"]
+    }
+  ],
+  "permissions": [
+    { "user": "guest", "vhost": "/", "configure": ".*", "write": ".*", "read": ".*" },
+    { "user": "payments_svc", "vhost": "/payments", "configure": "^pay\\.", "write": "^pay\\.", "read": "^pay\\." }
+  ],
+  "exchanges": [
+    { "name": "orders.events", "vhost": "/", "type": "topic", "durable": true, "auto_delete": false, "internal": false },
+    { "name": "orders.dlx", "vhost": "/", "type": "direct", "durable": true, "auto_delete": false, "internal": false },
+    { "name": "legacy.unused", "vhost": "/", "type": "fanout", "durable": false, "auto_delete": false, "internal": false }
+  ],
+  "queues": [
+    {
+      "name": "orders.fulfillment",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-dead-letter-exchange": "orders.dlx",
+        "x-message-ttl": 86400000
+      }
+    },
+    {
+      "name": "orders.notifications",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "orders.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-max-length": 50000
+      }
+    }
+  ],
+  "bindings": [
+    { "source": "orders.events", "vhost": "/", "destination": "orders.fulfillment", "destination_type": "queue", "routing_key": "order.created" },
+    { "source": "orders.events", "vhost": "/", "destination": "orders.notifications", "destination_type": "queue", "routing_key": "order.#" },
+    { "source": "orders.dlx", "vhost": "/", "destination": "orders.dlq", "destination_type": "queue", "routing_key": "dead" }
+  ],
+  "policies": [
+    {
+      "vhost": "/payments",
+      "name": "ha-quorum",
+      "pattern": "^pay\\.",
+      "apply-to": "queues",
+      "definition": { "delivery-limit": 5 },
+      "priority": 1
+    }
+  ]
+}

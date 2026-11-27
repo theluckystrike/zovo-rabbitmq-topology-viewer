@@ -1,0 +1,288 @@
+{
+  "name": "zovo-rabbitmq-topology-viewer",
+  "displayName": "RabbitMQ Topology & Config",
+  "description": "Inspect RabbitMQ definitions.json, rabbitmq.conf, advanced.config and enabled_plugins offline in VS Code: exchanges, queues, bindings, vhosts, TLS and credential hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-rabbitmq-topology-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-rabbitmq-topology-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-rabbitmq-topology-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "rabbitmq",
+    "amqp",
+    "messaging",
+    "queue",
+    "exchange",
+    "topology",
+    "definitions",
+    "security",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rabbitmq.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rabbitmq.viewer",
+        "displayName": "RabbitMQ Topology & Config",
+        "selector": [
+          { "filenamePattern": "rabbitmq.conf" },
+          { "filenamePattern": "rabbitmq*.conf" },
+          { "filenamePattern": "definitions.json" },
+          { "filenamePattern": "*rabbitmq*definitions*.json" },
+          { "filenamePattern": "advanced.config" },
+          { "filenamePattern": "enabled_plugins" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRabbitmq.openWith",
+        "title": "Open in RabbitMQ Topology & Config",
+        "category": "RabbitMQ Topology & Config",
+        "icon": "$(radio-tower)"
+      },
+      {
+        "command": "zovoRabbitmq.openSample",
+        "title": "Open the Sample RabbitMQ Topology",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.openWalkthrough",
+        "title": "Get Started",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.supportDeveloper",
+        "title": "Support the developer",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.auditRabbitTopology",
+        "title": "Audit RabbitMQ topology and security (Pro, 1 free try)",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.diffRabbitTopology",
+        "title": "Compare two RabbitMQ configs (Pro, 1 free try)",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.exportRabbitInventory",
+        "title": "Export RabbitMQ topology inventory (Pro, 1 free try)",
+        "category": "RabbitMQ Topology & Config"
+      },
+      {
+        "command": "zovoRabbitmq.zovoPro.auditRabbitTopology",
+        "title": "Zovo Pro: Audit RabbitMQ topology and security"
+      },
+      {
+        "command": "zovoRabbitmq.zovoPro.diffRabbitTopology",
+        "title": "Zovo Pro: Compare two RabbitMQ configs"
+      },
+      {
+        "command": "zovoRabbitmq.zovoPro.exportRabbitInventory",
+        "title": "Zovo Pro: Export RabbitMQ topology inventory"
+      },
+      {
+        "command": "zovoRabbitmq.zovoTitle.auditRabbitTopology",
+        "title": "Zovo Pro: Audit RabbitMQ topology and security"
+      },
+      {
+        "command": "zovoRabbitmq.zovoTitle.diffRabbitTopology",
+        "title": "Zovo Pro: Compare two RabbitMQ configs"
+      },
+      {
+        "command": "zovoRabbitmq.zovoTitle.exportRabbitInventory",
+        "title": "Zovo Pro: Export RabbitMQ topology inventory"
+      },
+      {
+        "command": "zovoRabbitmq.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRabbitmq.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRabbitmq.zovoTitle.auditRabbitTopology",
+          "when": "activeCustomEditorId == 'zovo-rabbitmq.viewer' && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRabbitmq.zovoTitle.diffRabbitTopology",
+          "when": "activeCustomEditorId == 'zovo-rabbitmq.viewer' && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRabbitmq.zovoTitle.exportRabbitInventory",
+          "when": "activeCustomEditorId == 'zovo-rabbitmq.viewer' && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRabbitmq.openWith",
+          "when": "resourceFilename =~ /(^rabbitmq.*\\.conf$|^definitions\\.json$|rabbitmq.*definitions.*\\.json$|^advanced\\.config$|^enabled_plugins$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRabbitmq.zovoPro.auditRabbitTopology",
+          "when": "resourceFilename =~ /(^rabbitmq.*\\.conf$|^definitions\\.json$|rabbitmq.*definitions.*\\.json$|^advanced\\.config$|^enabled_plugins$)/i && !explorerResourceIsFolder && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRabbitmq.zovoPro.diffRabbitTopology",
+          "when": "resourceFilename =~ /(^rabbitmq.*\\.conf$|^definitions\\.json$|rabbitmq.*definitions.*\\.json$|^advanced\\.config$|^enabled_plugins$)/i && !explorerResourceIsFolder && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRabbitmq.zovoPro.exportRabbitInventory",
+          "when": "resourceFilename =~ /(^rabbitmq.*\\.conf$|^definitions\\.json$|rabbitmq.*definitions.*\\.json$|^advanced\\.config$|^enabled_plugins$)/i && !explorerResourceIsFolder && config.zovoRabbitmq.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoRabbitmq.auditRabbitTopology", "when": "config.zovoRabbitmq.showProTools" },
+        { "command": "zovoRabbitmq.diffRabbitTopology", "when": "config.zovoRabbitmq.showProTools" },
+        { "command": "zovoRabbitmq.exportRabbitInventory", "when": "config.zovoRabbitmq.showProTools" },
+        { "command": "zovoRabbitmq.zovoPro.auditRabbitTopology", "when": "false" },
+        { "command": "zovoRabbitmq.zovoPro.diffRabbitTopology", "when": "false" },
+        { "command": "zovoRabbitmq.zovoPro.exportRabbitInventory", "when": "false" },
+        { "command": "zovoRabbitmq.zovoTitle.auditRabbitTopology", "when": "false" },
+        { "command": "zovoRabbitmq.zovoTitle.diffRabbitTopology", "when": "false" },
+        { "command": "zovoRabbitmq.zovoTitle.exportRabbitInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "RabbitMQ Topology & Config",
+      "properties": {
+        "zovoRabbitmq.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "RabbitMQ definitions and config files up to this size open in RabbitMQ Topology & Config."
+        },
+        "zovoRabbitmq.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed exchanges, queues, bindings, directives and findings shown on one page."
+        },
+        "zovoRabbitmq.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (topology audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRabbitmq.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 RabbitMQ files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRabbitmq.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rabbitmq.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRabbitmq.start",
+        "title": "Get started with RabbitMQ Topology & Config",
+        "description": "Inspect RabbitMQ definitions.json, rabbitmq.conf, advanced.config and enabled_plugins offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a RabbitMQ file",
+            "description": "Click any definitions.json, rabbitmq.conf or advanced.config in the Explorer, or run Open in RabbitMQ Topology & Config.\n[Open the sample RabbitMQ topology](command:zovoRabbitmq.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A RabbitMQ definitions.json topology open in the viewer showing exchanges, queues, bindings, vhosts and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRabbitmq.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
